@@ -11,7 +11,7 @@ namespace Archer.Repository
         /// </summary>
         /// <param name="sql"></param>
         /// <returns></returns>
-        int Execute(string sql, object param = null, IsolationLevel isolationLevel = IsolationLevel.Serializable);
+        int Execute(string sql, object param = null, IsolationLevel isolationLevel = IsolationLevel.ReadCommitted);
 
         /// <summary>
         /// Base query. T is generic
@@ -20,9 +20,9 @@ namespace Archer.Repository
         /// <param name="sql"></param>
         /// <param name="param"></param>
         /// <returns></returns>
-        List<Table> Query<Table>(string sql = "", object param = null, IsolationLevel isolationLevel = IsolationLevel.Serializable);
+        List<Table> Query<Table>(string sql = "", object param = null, IsolationLevel isolationLevel = IsolationLevel.ReadCommitted);
 
-        Table QuerySingle<Table>(string sql = "", object param = null, IsolationLevel isolationLevel = IsolationLevel.Serializable);
+        Table QuerySingle<Table>(string sql = "", object param = null, IsolationLevel isolationLevel = IsolationLevel.ReadCommitted);
 
         /// <summary>
         /// 幫助產生 where 敘述，會自動產生 [參數=@參數] 的敘述
@@ -43,18 +43,18 @@ namespace Archer.Repository
 
         string FindTableName<Table>(string regexPattern = "^(.+)$");
 
-        int Create<Table>(Table model, IsolationLevel isolationLevel = IsolationLevel.Serializable);
+        int Create<Table>(Table model, IsolationLevel isolationLevel = IsolationLevel.ReadCommitted);
 
-        int Create<Table>(object model, IsolationLevel isolationLevel = IsolationLevel.Serializable);
+        int Create<Table>(object model, IsolationLevel isolationLevel = IsolationLevel.ReadCommitted);
 
         void Create<Table>(IEnumerable<Table> modelList, SqlBulkCopyOptions sqlBulkCopyOptions = SqlBulkCopyOptions.KeepIdentity);
 
-        int Update<Table>(Table model, Table key, List<RepositoryOption> options = null, IsolationLevel isolationLevel = IsolationLevel.Serializable);
+        int Update<Table>(Table model, Table key, List<RepositoryOption> options = null, IsolationLevel isolationLevel = IsolationLevel.ReadCommitted);
 
-        int Update<Table>(object model, object key, List<RepositoryOption> options = null, IsolationLevel isolationLevel = IsolationLevel.Serializable);
+        int Update<Table>(object model, object key, List<RepositoryOption> options = null, IsolationLevel isolationLevel = IsolationLevel.ReadCommitted);
 
-        int Delete<Table>(Table model, IsolationLevel isolationLevel = IsolationLevel.Serializable);
+        int Delete<Table>(Table model, IsolationLevel isolationLevel = IsolationLevel.ReadCommitted);
 
-        int Delete<Table>(object model, IsolationLevel isolationLevel = IsolationLevel.Serializable);
+        int Delete<Table>(object model, IsolationLevel isolationLevel = IsolationLevel.ReadCommitted);
     }
 }
