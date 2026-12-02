@@ -9,7 +9,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Archer.Extension" Version="1.1.5" />
+		<PackageReference Include="Archer.Extension" Version="1.2.0" />
 		<PackageReference Include="Dapper" Version="2.1.100" />
 		<PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.2" />
 		<None Include="..\README.md" Pack="true" PackagePath="\" />
